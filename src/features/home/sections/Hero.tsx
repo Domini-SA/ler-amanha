@@ -1,7 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 
-import { cta, hero } from '@/shared/content';
-import { ButtonLink } from '@/shared/design-system';
+import heroImg from '@/assets/photos/mesa-cafe-jornal.jpg';
+import { cta, hero, photos } from '@/shared/content';
+import { ButtonLink, PhotoClip } from '@/shared/design-system';
 import { easing } from '@/shared/motion/tokens';
 
 import { HeroBoard } from '../board/HeroBoard';
@@ -56,6 +57,20 @@ export function Hero() {
               {cta}
             </ButtonLink>
             <p className="mt-4 font-mono text-meta text-meta-text">{hero.fineprint.join(' · ')}</p>
+          </motion.div>
+
+          <motion.div {...fadeUp(0.68)} className="mt-12 max-w-[24rem] md:mt-14 lg:max-w-[22rem]">
+            <PhotoClip
+              src={heroImg}
+              alt={photos.hero.alt}
+              caption={photos.hero.caption}
+              width={1024}
+              height={683}
+              aspect="aspect-[3/2]"
+              position="object-[60%_50%]"
+              rotate={1.4}
+              priority
+            />
           </motion.div>
         </div>
 

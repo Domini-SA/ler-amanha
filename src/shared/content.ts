@@ -366,3 +366,26 @@ export const legal: Record<
     ],
   },
 };
+
+/** Textos das fotos da home (alt + legenda dos recortes). Créditos em src/assets/photos/CREDITS.md. */
+export const photos = {
+  hero: {
+    alt: 'Mesa de madeira com uma xícara de café, um celular, uma caneta e um jornal dobrado ao lado.',
+    caption: 'salvo hoje · lido amanhã',
+  },
+  audience: {
+    alt: 'Jornal, óculos de sol, caderno com caneta, celular e café sobre uma mesa de madeira.',
+    caption: 'Links, newsletters, prints: tudo cabe na Fila.',
+  },
+  problem: {
+    alt: 'Pilhas de jornais velhos amarrados com barbante, amarelados pelo tempo.',
+    caption: 'Arquivo sem fila: tudo guardado, nada lido.',
+  },
+  how: {
+    alt: 'Mão segurando uma caneta e escrevendo notas num caderno quadriculado.',
+    caption: 'Anotar · 5 linhas por leitura',
+  },
+  final: {
+    alt: 'Estantes de uma biblioteca antiga, com livros encadernados em couro e uma escada de madeira.',
+  },
+};

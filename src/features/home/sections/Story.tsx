@@ -1,7 +1,10 @@
 import { motion, type Variants } from 'motion/react';
 
-import { audience, author, contents, how, problem, tour } from '@/shared/content';
-import { Reveal, Section, Tape } from '@/shared/design-system';
+import audienceImg from '@/assets/photos/cafe-caderno-celular.jpg';
+import howImg from '@/assets/photos/notas-caderno.jpg';
+import problemImg from '@/assets/photos/pilha-jornais.jpg';
+import { audience, author, contents, how, photos, problem, tour } from '@/shared/content';
+import { PhotoClip, Reveal, Section, Tape } from '@/shared/design-system';
 import { easing } from '@/shared/motion/tokens';
 
 import { TourBoard } from '../board/TourBoard';
@@ -30,9 +33,22 @@ export function Problem() {
   return (
     <Section id="problema" eyebrow={problem.eyebrow} title={problem.title}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,46rem)_1fr] lg:items-start">
-        <Reveal as="p" i={2} className="mt-6 max-w-[46rem] text-body-l">
-          {problem.body}
-        </Reveal>
+        <div>
+          <Reveal as="p" i={2} className="mt-6 max-w-[46rem] text-body-l">
+            {problem.body}
+          </Reveal>
+          <Reveal i={3} className="mt-10 max-w-[18rem]">
+            <PhotoClip
+              src={problemImg}
+              alt={photos.problem.alt}
+              caption={photos.problem.caption}
+              width={683}
+              height={1024}
+              aspect="aspect-[4/5]"
+              rotate={-1.2}
+            />
+          </Reveal>
+        </div>
         <div aria-hidden className="relative hidden h-56 lg:block">
           {problem.pile.map((label, i) => {
             const p = PILE[i]!;
@@ -80,6 +96,18 @@ export function HowItWorks() {
           </motion.li>
         ))}
       </motion.ol>
+      <Reveal i={2} className="mt-14 md:mt-16">
+        <PhotoClip
+          src={howImg}
+          alt={photos.how.alt}
+          caption={photos.how.caption}
+          width={1800}
+          height={1200}
+          aspect="aspect-[4/3] md:aspect-[21/8]"
+          position="object-[50%_55%]"
+          rotate={0.4}
+        />
+      </Reveal>
     </Section>
   );
 }
@@ -135,9 +163,23 @@ export function Audience() {
   );
   return (
     <Section id="para-quem" eyebrow={audience.eyebrow} title={audience.title}>
-      <div className="mt-8 grid max-w-[62.5rem] gap-12 md:grid-cols-2">
-        {col(audience.yesTitle, audience.yes, 1)}
-        {col(audience.noTitle, audience.no, 2)}
+      <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,62.5rem)_minmax(0,20rem)] lg:items-start">
+        <div className="grid gap-12 md:grid-cols-2">
+          {col(audience.yesTitle, audience.yes, 1)}
+          {col(audience.noTitle, audience.no, 2)}
+        </div>
+        <Reveal i={3} className="max-w-[24rem] lg:max-w-none">
+          <PhotoClip
+            src={audienceImg}
+            alt={photos.audience.alt}
+            caption={photos.audience.caption}
+            width={1024}
+            height={683}
+            aspect="aspect-[4/3]"
+            position="object-[55%_50%]"
+            rotate={-1.6}
+          />
+        </Reveal>
       </div>
     </Section>
   );

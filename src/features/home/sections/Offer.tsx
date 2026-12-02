@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, type Variants } from 'motion/react';
 import { useId, useState } from 'react';
 
-import { cta, faq, finalCta, PRICE, pricing } from '@/shared/content';
+import shelfImg from '@/assets/photos/estante-arquivo.jpg';
+import { cta, faq, finalCta, photos, PRICE, pricing } from '@/shared/content';
 import { ButtonLink, Reveal, Section, Tape } from '@/shared/design-system';
 import { duration, easing, pasteVariants } from '@/shared/motion/tokens';
 
@@ -111,12 +112,23 @@ export function FinalCta() {
     <motion.section
       id="final"
       aria-labelledby="final-title"
-      className="paper-grain bg-ink text-on-ink"
+      className="paper-grain relative overflow-hidden bg-ink text-on-ink"
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, margin: '0px 0px -20% 0px' }}
     >
-      <div className="mx-auto max-w-[90rem] px-5 py-24 md:px-10 md:py-32 lg:px-40">
+      {/* Foto de fundo bem apagada: estante de arquivo antigo, sob a tinta da faixa. */}
+      <img
+        src={shelfImg}
+        alt={photos.final.alt}
+        width={1024}
+        height={683}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-[70%_50%] opacity-25 grayscale"
+      />
+      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-ink via-ink/80 to-ink/30" />
+      <div className="relative mx-auto max-w-[90rem] px-5 py-24 md:px-10 md:py-32 lg:px-40">
         <motion.h2 id="final-title" variants={words} className="font-display text-display-xl font-bold">
           {finalCta.title.map((line) => (
             <span key={line} className="block md:inline">

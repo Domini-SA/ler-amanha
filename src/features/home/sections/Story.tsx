@@ -102,7 +102,7 @@ export function HowItWorks() {
           alt={photos.how.alt}
           caption={photos.how.caption}
           width={1800}
-          height={1200}
+          height={1013}
           aspect="aspect-[4/3] md:aspect-[21/8]"
           position="object-[50%_55%]"
           rotate={0.4}

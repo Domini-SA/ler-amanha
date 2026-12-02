@@ -382,7 +382,7 @@ export const photos = {
     caption: 'Arquivo sem fila: tudo guardado, nada lido.',
   },
   how: {
-    alt: 'Mão segurando uma caneta e escrevendo notas num caderno quadriculado.',
+    alt: 'Caneta preta pousada sobre um caderno espiral com páginas cheias de anotações à mão.',
     caption: 'Anotar · 5 linhas por leitura',
   },
   final: {
